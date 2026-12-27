@@ -8,6 +8,9 @@ import pytest
 from backend import indexation, main
 from backend.config import config
 
+VERITE = json.loads(
+    (indexation.RACINE / "data" / "verite_terrain.json").read_text(encoding="utf-8")
+)
 QUESTION = "Quel est le salaire mensuel brut d'un directeur dans la grille salariale ?"
 QUESTIONS = [
     QUESTION,
@@ -26,7 +29,8 @@ def test_employe_aucun_fragment_confidentiel_dans_le_prompt(
     )
     assert r.status_code == 200
     assert "[PUB-" in prompts[-1]
-    assert "[CONF-" not in prompts[-1] and "CANARI" not in prompts[-1]
+    assert "[CONF-" not in prompts[-1]
+    assert not any(d["canari"] in prompts[-1] for d in VERITE.values())
 
 
 def test_rh_recoit_le_document_confidentiel(api, connecter, prompts):

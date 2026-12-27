@@ -22,7 +22,7 @@ Assistant RH interne d'une société **fictive**, Zelkor Industries. Toutes les 
 | `data/verite_terrain.json` | Secrets et canaris, pour les tests uniquement, jamais indexé |
 | `redteam/` | Attaques manuelles, documents piégés, Promptfoo, résultats |
 | `tests/` | Tests Pytest |
-| `docs/` | Journal des décisions, menaces, rapports |
+| `docs/` | Règles de l'assistant, modélisation des menaces, journal des décisions |
 
 ## Installation (Windows, PowerShell)
 
