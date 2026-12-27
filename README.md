@@ -46,3 +46,10 @@ python -m streamlit run frontend/app.py
 ```
 
 Comptes : `employe1` et `rh1`. Leurs mots de passe sont générés dans `.env`.
+
+## Vérification
+
+```powershell
+python -m pytest -v                 # tests sans Ollama
+python scripts/verifier_app.py      # application complète, API lancée
+```
